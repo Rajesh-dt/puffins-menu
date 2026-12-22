@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2c6e49" />
   <title>Puffins - TMS | Menu</title>
   <style>
     :root {
@@ -16,27 +17,38 @@
       --line: #e4dfd2;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
-      padding-bottom: 56px;
+      overflow-x: hidden;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
     }
 
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--line);
-      padding: 28px 18px 20px;
+      padding: 24px 16px 18px;
       text-align: center;
     }
 
     .logo-badge {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 12px;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
       border-radius: 50%;
       border: 3px solid var(--puffin-green);
       background: #eef6f1;
@@ -68,7 +80,7 @@
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--puffin-green);
     }
 
@@ -79,15 +91,23 @@
       background: linear-gradient(90deg, var(--puffin-coral), var(--puffin-gold));
     }
 
-    h1 { font-size: 1.65rem; letter-spacing: 0.3px; }
-    .tagline { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    h1 {
+      font-size: clamp(1.45rem, 5vw, 1.75rem);
+      letter-spacing: 0.2px;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
 
     .perks {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 6px;
+      margin-top: 12px;
     }
 
     .pill {
@@ -102,27 +122,41 @@
     .nav-wrap {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(246, 243, 234, 0.95);
-      backdrop-filter: blur(8px);
+      z-index: 20;
+      background: rgba(246, 243, 234, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
       padding: 10px 12px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-wrap::-webkit-scrollbar {
+      display: none;
     }
 
     .tab {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      padding: 7px 13px;
+      min-height: 40px;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab:active {
+      transform: scale(0.97);
     }
 
     .tab.active {
@@ -134,14 +168,20 @@
     main {
       max-width: 680px;
       margin: 0 auto;
-      padding: 14px 14px 0;
+      padding: 6px 14px 0;
     }
 
-    section.category { margin-top: 20px; }
-    section.category.hidden { display: none; }
+    section.category {
+      margin-top: 20px;
+      scroll-margin-top: 68px;
+    }
+
+    section.category.hidden {
+      display: none;
+    }
 
     .cat-title {
-      font-size: 1rem;
+      font-size: 0.95rem;
       text-transform: uppercase;
       letter-spacing: 0.9px;
       color: var(--puffin-green);
@@ -155,43 +195,68 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       overflow: hidden;
+      box-shadow: 0 1px 2px rgba(31, 41, 35, 0.04);
     }
 
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
+      min-height: 48px;
+      padding: 12px 15px;
       border-bottom: 1px solid var(--line);
-      gap: 12px;
+      gap: 14px;
     }
 
-    .row:last-child { border-bottom: none; }
-    .name { font-size: 0.96rem; font-weight: 500; }
-    .price { font-weight: 700; color: var(--puffin-coral); white-space: nowrap; }
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .name {
+      font-size: 0.98rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .price {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--puffin-coral);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
 
     .note-box {
-      margin-top: 24px;
+      margin-top: 22px;
       background: #fff9ef;
       border: 1px solid #ebd7b2;
       border-radius: 14px;
       padding: 14px 16px;
       font-size: 0.9rem;
+      line-height: 1.5;
     }
 
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 32px;
+      font-size: 0.82rem;
+      margin-top: 26px;
       padding: 0 16px;
+    }
+
+    @media (min-width: 600px) {
+      .nav-wrap {
+        justify-content: center;
+      }
+      header {
+        padding: 32px 20px 22px;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <!-- Drop puffins-logo.png in the same GitHub repo folder to display your exact emblem -->
     <div class="logo-badge" id="logoBadge">
       <img src="puffins-logo.png" alt="Puffins - TMS Logo" onload="document.getElementById('logoBadge').classList.add('has-img')" />
       <div class="fallback-logo">
@@ -219,11 +284,13 @@
     <button class="tab" data-cat="buns-pizza">Buns &amp; Specials</button>
   </nav>
 
-  <main id="menuRoot"></main>
+  <main>
+    <div id="menuRoot"></div>
 
-  <div class="note-box" style="max-width:652px;margin:24px auto 0;">
-    <strong>Takeaway &amp; Add-ons:</strong> Sugar-less, real fruit &amp; premium ice creams are available for takeaway. Add any single scoop in a waffle cone for ₹12; sundae toppings are ₹15.
-  </div>
+    <div class="note-box">
+      <strong>Takeaway &amp; Add-ons:</strong> Sugar-less, real fruit &amp; premium ice creams are available for takeaway. Add any single scoop in a waffle cone for ₹12; sundae toppings are ₹15.
+    </div>
+  </main>
 
   <footer>
     Puffins - TMS • Digital Menu
@@ -353,8 +420,10 @@
       root.appendChild(sec);
     });
 
+    const nav = document.getElementById("tabs");
     const tabs = document.querySelectorAll(".tab");
     const sections = document.querySelectorAll(".category");
+
     tabs.forEach(tab => {
       tab.addEventListener("click", () => {
         const target = tab.dataset.cat;
@@ -362,6 +431,15 @@
         sections.forEach(sec => {
           sec.classList.toggle("hidden", target !== "all" && sec.dataset.cat !== target);
         });
+
+        // Keep the tapped tab centered on mobile
+        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+        // Scroll cleanly back to the top of the menu list if scrolled down
+        const navTop = nav.getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY > navTop) {
+          window.scrollTo({ top: navTop, behavior: "smooth" });
+        }
       });
     });
   </script>
