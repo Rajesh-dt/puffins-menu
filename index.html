@@ -3,21 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#2c6e49" />
+  <meta name="theme-color" content="#1f5638" />
   <title>Puffins - TMS | Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f3ea;
-      --surface: #ffffff;
-      --ink: #1f2923;
-      --muted: #5c6860;
-      --puffin-green: #2c6e49;
-      --puffin-gold: #e09f3e;
-      --puffin-coral: #d95d39;
-      --line: #e4dfd2;
+      --bg: #f4efe4;
+      --bg-grad: radial-gradient(circle at 50% -10%, #fffaf0 0%, #f4efe4 58%, #ebe3d3 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --ink: #1a241e;
+      --muted: #5d6961;
+      --puffin-green: #1f5638;
+      --puffin-green-2: #2e764e;
+      --puffin-gold: #e2a23b;
+      --puffin-coral: #d45531;
+      --line: rgba(31, 86, 56, 0.12);
+      --shadow-sm: 0 4px 18px rgba(26, 36, 30, 0.05);
+      --shadow-md: 0 12px 32px rgba(26, 36, 30, 0.08);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -30,32 +38,39 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-grad);
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.5;
+      min-height: 100dvh;
       overflow-x: hidden;
-      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+      padding-bottom: calc(56px + env(safe-area-inset-bottom));
     }
 
+    /* Header */
     header {
-      background: var(--surface);
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(226, 162, 59, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(212, 85, 49, 0.12), transparent 40%),
+        linear-gradient(180deg, #fffdf9 0%, #f8f3e8 100%);
       border-bottom: 1px solid var(--line);
-      padding: 24px 16px 18px;
+      padding: 32px 18px 24px;
       text-align: center;
     }
 
     .logo-badge {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 10px;
+      width: 94px;
+      height: 94px;
+      margin: 0 auto 14px;
       border-radius: 50%;
       border: 3px solid var(--puffin-green);
-      background: #eef6f1;
+      background: linear-gradient(145deg, #f3faf5, #e3f1e8);
       display: grid;
       place-items: center;
       overflow: hidden;
       position: relative;
+      box-shadow: 0 0 0 5px rgba(226, 162, 59, 0.22), var(--shadow-sm);
     }
 
     .logo-badge img {
@@ -73,83 +88,155 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 4px;
     }
 
     .fallback-logo .puffin-word {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Fraunces", Georgia, serif;
       font-style: italic;
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 800;
+      font-size: 1.15rem;
       color: var(--puffin-green);
+      letter-spacing: -0.02em;
     }
 
     .fallback-logo .beak-dot {
-      width: 18px;
-      height: 6px;
+      width: 26px;
+      height: 7px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--puffin-coral), var(--puffin-gold));
     }
 
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--puffin-coral);
+      margin-bottom: 4px;
+    }
+
     h1 {
-      font-size: clamp(1.45rem, 5vw, 1.75rem);
-      letter-spacing: 0.2px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.8rem, 6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--puffin-green);
+      line-height: 1.12;
     }
 
     .tagline {
       color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 2px;
+      font-size: 0.98rem;
+      margin-top: 6px;
+      font-weight: 500;
     }
 
     .perks {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 16px;
     }
 
     .pill {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: #f4efe4;
+      background: var(--surface-solid);
+      color: var(--ink);
       border: 1px solid var(--line);
+      box-shadow: 0 1px 4px rgba(26, 36, 30, 0.04);
     }
 
     .review-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      margin-top: 14px;
-      padding: 10px 18px;
-      min-height: 42px;
-      background: var(--puffin-green);
+      gap: 8px;
+      margin-top: 18px;
+      padding: 11px 22px;
+      min-height: 44px;
+      background: linear-gradient(135deg, var(--puffin-green), var(--puffin-green-2));
       color: #fff;
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(44, 110, 73, 0.25);
-      touch-action: manipulation;
+      box-shadow: 0 8px 20px rgba(31, 86, 56, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .review-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(31, 86, 56, 0.3);
     }
 
     .review-btn:active {
       transform: scale(0.97);
     }
 
-    .nav-wrap {
+    /* Sticky Nav + Search */
+    .sticky-bar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(246, 243, 234, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      z-index: 30;
+      background: rgba(244, 239, 228, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      padding: 10px 12px;
+    }
+
+    .search-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 10px 14px 0;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 38px 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--puffin-green);
+      box-shadow: 0 0 0 3px rgba(31, 86, 56, 0.12);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 24px;
+      top: calc(50% + 5px);
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      padding: 4px 6px;
+    }
+
+    .clear-btn.visible { display: block; }
+
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 14px 12px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -157,314 +244,152 @@
       scrollbar-width: none;
     }
 
-    .nav-wrap::-webkit-scrollbar {
-      display: none;
-    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
 
     .tab {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      min-height: 40px;
-      padding: 8px 15px;
+      min-height: 38px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-family: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      touch-action: manipulation;
       flex-shrink: 0;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: all 0.16s ease;
     }
 
-    .tab:active {
-      transform: scale(0.97);
+    .tab:hover {
+      border-color: rgba(31, 86, 56, 0.35);
     }
+
+    .tab:active { transform: scale(0.97); }
 
     .tab.active {
       background: var(--puffin-green);
       border-color: var(--puffin-green);
       color: #fff;
+      box-shadow: 0 4px 12px rgba(31, 86, 56, 0.22);
     }
 
+    /* Main Menu */
     main {
-      max-width: 680px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 6px 14px 0;
+      padding: 10px 14px 0;
     }
 
     section.category {
-      margin-top: 20px;
-      scroll-margin-top: 68px;
+      margin-top: 26px;
+      scroll-margin-top: 118px;
+      animation: fadeUp 0.28s ease both;
     }
 
-    section.category.hidden {
-      display: none;
+    section.category.hidden { display: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 0 4px 8px;
+      border-bottom: 1.5px solid rgba(31, 86, 56, 0.18);
     }
 
     .cat-title {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
       color: var(--puffin-green);
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--line);
+      letter-spacing: -0.01em;
+    }
+
+    .cat-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .items {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 1px 2px rgba(31, 41, 35, 0.04);
+      box-shadow: var(--shadow-sm);
     }
 
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 48px;
-      padding: 12px 15px;
-      border-bottom: 1px solid var(--line);
-      gap: 14px;
+      min-height: 54px;
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(31, 86, 56, 0.07);
+      gap: 16px;
+      transition: background 0.14s ease;
     }
 
-    .row:last-child {
-      border-bottom: none;
+    .row:hover {
+      background: rgba(226, 162, 59, 0.06);
+    }
+
+    .row:last-child { border-bottom: none; }
+
+    .name-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .name {
-      font-size: 0.98rem;
-      font-weight: 500;
+      font-size: 0.99rem;
+      font-weight: 600;
+      color: var(--ink);
       word-break: break-word;
     }
 
+    .badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(226, 162, 59, 0.18);
+      color: #8f5b0b;
+    }
+
     .price {
-      font-size: 0.98rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--puffin-coral);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
-    .note-box {
-      margin-top: 22px;
-      background: #fff9ef;
-      border: 1px solid #ebd7b2;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    footer {
+    .empty-state {
       text-align: center;
+      padding: 40px 20px;
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px dashed rgba(31, 86, 56, 0.25);
+      border-radius: 18px;
       color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 26px;
-      padding: 0 16px;
+      display: none;
     }
 
-    @media (min-width: 600px) {
-      .nav-wrap {
-        justify-content: center;
-      }
-      header {
-        padding: 32px 20px 22px;
-      }
-    }
-  </style>
-</head>
-<body>
+    .empty-state.visible { display: block; }
 
-  <header>
-    <div class="logo-badge" id="logoBadge">
-      <img src="puffins-logo.png" alt="Puffins - TMS Logo" onload="document.getElementById('logoBadge').classList.add('has-img')" />
-      <div class="fallback-logo">
-        <span class="puffin-word">Puffins</span>
-        <span class="beak-dot"></span>
-      </div>
-    </div>
-    <h1>Puffins - TMS</h1>
-    <p class="tagline">The Premium Ice Cream Parlour</p>
-    <div class="perks">
-      <span class="pill">Waffle Cone: ₹12</span>
-      <span class="pill">Sundae Toppings: ₹15</span>
-      <span class="pill">Sugar-Less &amp; Takeaway Available</span>
-    </div>
-    <a class="review-btn" href="https://g.page/r/CUEhsw9g6CSAEBM/review" target="_blank" rel="noopener noreferrer">
-      ★ Review Us on Google
-    </a>
-  </header>
-
-  <nav class="nav-wrap" id="tabs" aria-label="Menu categories">
-    <button class="tab active" data-cat="all">All</button>
-    <button class="tab" data-cat="scoops">Scoops</button>
-    <button class="tab" data-cat="fruit-scoops">Real Fruit Scoops</button>
-    <button class="tab" data-cat="premium-scoops">Premium Scoops</button>
-    <button class="tab" data-cat="sundaes">Sundaes</button>
-    <button class="tab" data-cat="specials">Puffin's Special</button>
-    <button class="tab" data-cat="milkshakes">Milkshakes</button>
-    <button class="tab" data-cat="buns-pizza">Buns &amp; Specials</button>
-  </nav>
-
-  <main>
-    <div id="menuRoot"></div>
-
-    <div class="note-box">
-      <strong>Takeaway &amp; Add-ons:</strong> Sugar-less, real fruit &amp; premium ice creams are available for takeaway. Add any single scoop in a waffle cone for ₹12; sundae toppings are ₹15.
-    </div>
-  </main>
-
-  <footer>
-    Puffins - TMS • Digital Menu
-  </footer>
-
-  <script>
-    const MENU = [
-      {
-        id: "scoops",
-        title: "Scoops",
-        items: [
-          ["Vanilla", "₹20"],
-          ["Strawberry", "₹27"],
-          ["Pista", "₹27"],
-          ["Chocolate", "₹27"],
-          ["Butterscotch", "₹33"],
-          ["Blackcurrent", "₹33"]
-        ]
-      },
-      {
-        id: "fruit-scoops",
-        title: "Real Fruit Scoops",
-        items: [
-          ["Leche", "₹50"],
-          ["Tender Coconut", "₹50"],
-          ["Chikku", "₹49"],
-          ["Muskmelon", "₹49"],
-          ["Hawaiian Fruit Punch", "₹49"],
-          ["Ideal Fruity", "₹49"],
-          ["Jackfruit", "₹43"],
-          ["Alphonso Mango", "₹43"],
-          ["Passion Fruit", "₹43"],
-          ["Pink Guava", "₹43"],
-          ["Seethaphal", "₹43"],
-          ["Fig Honey", "₹43"]
-        ]
-      },
-      {
-        id: "premium-scoops",
-        title: "Premium Scoops",
-        items: [
-          ["Belgian Biscuits", "₹69"],
-          ["Rajbhog", "₹49"],
-          ["Belgian Chocolate", "₹49"],
-          ["Kesar", "₹43"],
-          ["Irish Coffee", "₹43"],
-          ["Persian Shahi Nuts", "₹45"],
-          ["Red Velvet", "₹43"],
-          ["Kulfi", "₹45"],
-          ["Kaju Malai", "₹45"],
-          ["Arabian Delight", "₹45"]
-        ]
-      },
-      {
-        id: "sundaes",
-        title: "Sundaes",
-        items: [
-          ["Hot Chocolate Fudge", "₹55"],
-          ["Hot Jamoon with Ice Cream", "₹59"],
-          ["Hot Chocolate Brownie", "₹59"],
-          ["Gulkan with Ice Cream", "₹59"],
-          ["Red Velvet Sundae", "₹69"],
-          ["Choco Lava Fudge", "₹80"],
-          ["Gud Bud", "₹159"],
-          ["Dry Fruits and Nuts Sundae", "₹165"],
-          ["Death by Chocolate (DBC)", "₹169"],
-          ["Seven Wonders", "₹165"],
-          ["Tiramisu", "₹179"]
-        ]
-      },
-      {
-        id: "specials",
-        title: "Puffin's Special",
-        items: [
-          ["Rajmoon Sundae", "₹75"],
-          ["Mango Fruit Delight", "₹69"],
-          ["Mango Cassata Carnival", "₹149"],
-          ["Biscoff Sundae", "₹179"],
-          ["Chocolate Dad", "₹179"],
-          ["Tropical Paradise", "₹179"],
-          ["Muskmelon Sundae", "₹179"],
-          ["Chikku Sundae", "₹179"]
-        ]
-      },
-      {
-        id: "milkshakes",
-        title: "Ice Cream Milkshakes",
-        items: [
-          ["Mango Ice Cream Milkshake", "₹99"],
-          ["Strawberry Ice Cream Milkshake", "₹99"],
-          ["Guava Ice Cream Milkshake", "₹99"],
-          ["Dry Fruits Milkshake", "₹99"],
-          ["Chocolate Milkshake", "₹99"],
-          ["Butterscotch Milkshake", "₹99"],
-          ["Cold Coffee", "₹99"]
-        ]
-      },
-      {
-        id: "buns-pizza",
-        title: "Specials (Buns & Ice Cream Pizza)",
-        items: [
-          ["Chocolate Bun", "₹40"],
-          ["Korean Bun", "₹80"],
-          ["Chocolate Pizza Ice Cream", "₹80"],
-          ["Vanilla Pizza Ice Cream", "₹80"],
-          ["Paan Ice Cream", "₹55"]
-        ]
-      }
-    ];
-
-    const root = document.getElementById("menuRoot");
-    MENU.forEach(cat => {
-      const sec = document.createElement("section");
-      sec.className = "category";
-      sec.dataset.cat = cat.id;
-      sec.innerHTML = `
-        <h2 class="cat-title">${cat.title}</h2>
-        <div class="items">
-          ${cat.items.map(([name, price]) => `
-            <div class="row">
-              <span class="name">${name}</span>
-              <span class="price">${price}</span>
-            </div>
-          `).join("")}
-        </div>
-      `;
-      root.appendChild(sec);
-    });
-
-    const nav = document.getElementById("tabs");
-    const tabs = document.querySelectorAll(".tab");
-    const sections = document.querySelectorAll(".category");
-
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        const target = tab.dataset.cat;
-        tabs.forEach(t => t.classList.toggle("active", t === tab));
-        sections.forEach(sec => {
-          sec.classList.toggle("hidden", target !== "all" && sec.dataset.cat !== target);
-        });
-
-        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-
-        const navTop = nav.getBoundingClientRect().top + window.scrollY;
-        if (window.scrollY > navTop) {
-          window.scrollTo({ top: navTop, behavior: "smooth" });
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+    .note-box {
+      margin-top
