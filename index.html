@@ -392,4 +392,287 @@
     .empty-state.visible { display: block; }
 
     .note-box {
-      margin-top
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fffaf0 0%, #fdf2dc 100%);
+      border: 1px solid rgba(226, 162, 59, 0.45);
+      border-left: 4px solid var(--puffin-gold);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 32px;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-wrap { justify-content: center; }
+      header { padding: 40px 24px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-badge" id="logoBadge">
+      <img src="puffins-logo.png" alt="Puffins - TMS Logo" onload="document.getElementById('logoBadge').classList.add('has-img')" />
+      <div class="fallback-logo">
+        <span class="puffin-word">Puffins</span>
+        <span class="beak-dot"></span>
+      </div>
+    </div>
+    <span class="eyebrow">Small-Batch Scoops &amp; Sundaes</span>
+    <h1>Puffins - TMS</h1>
+    <p class="tagline">The Premium Ice Cream Parlour</p>
+    <div class="perks">
+      <span class="pill">Waffle Cone: ₹12</span>
+      <span class="pill">Sundae Toppings: ₹15</span>
+      <span class="pill">Sugar-Less &amp; Takeaway Available</span>
+    </div>
+    <a class="review-btn" href="https://g.page/r/CUEhsw9g6CSAEBM/review" target="_blank" rel="noopener noreferrer">
+      ★ Review Us on Google
+    </a>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="search-wrap">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search flavors, sundaes, shakes..."
+        aria-label="Search menu items"
+        autocomplete="off"
+      />
+      <button type="button" id="clearSearch" class="clear-btn" aria-label="Clear search">✕</button>
+    </div>
+    <nav class="nav-wrap" id="tabs" aria-label="Menu categories">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="scoops">Scoops</button>
+      <button class="tab" data-cat="fruit-scoops">Real Fruit Scoops</button>
+      <button class="tab" data-cat="premium-scoops">Premium Scoops</button>
+      <button class="tab" data-cat="sundaes">Sundaes</button>
+      <button class="tab" data-cat="specials">Puffin's Special</button>
+      <button class="tab" data-cat="milkshakes">Milkshakes</button>
+      <button class="tab" data-cat="buns-pizza">Buns &amp; Specials</button>
+    </nav>
+  </div>
+
+  <main>
+    <div id="menuRoot"></div>
+
+    <div id="emptyState" class="empty-state">
+      No matching treats found. Try clearing the search or switching categories.
+    </div>
+
+    <div class="note-box">
+      <strong>Takeaway &amp; Add-ons:</strong> Sugar-less, real fruit &amp; premium ice creams are available for takeaway. Add any single scoop in a waffle cone for ₹12; sundae toppings are ₹15.
+    </div>
+  </main>
+
+  <footer>
+    Puffins - TMS • Digital Menu
+  </footer>
+
+  <script>
+    const FEATURED = new Set([
+      "Belgian Biscuits",
+      "Death by Chocolate (DBC)",
+      "Biscoff Sundae",
+      "Tiramisu",
+      "Korean Bun"
+    ]);
+
+    const MENU = [
+      {
+        id: "scoops",
+        title: "Scoops",
+        items: [
+          ["Vanilla", "₹20"],
+          ["Strawberry", "₹27"],
+          ["Pista", "₹27"],
+          ["Chocolate", "₹27"],
+          ["Butterscotch", "₹33"],
+          ["Blackcurrent", "₹33"]
+        ]
+      },
+      {
+        id: "fruit-scoops",
+        title: "Real Fruit Scoops",
+        items: [
+          ["Leche", "₹50"],
+          ["Tender Coconut", "₹50"],
+          ["Chikku", "₹49"],
+          ["Muskmelon", "₹49"],
+          ["Hawaiian Fruit Punch", "₹49"],
+          ["Ideal Fruity", "₹49"],
+          ["Jackfruit", "₹43"],
+          ["Alphonso Mango", "₹43"],
+          ["Passion Fruit", "₹43"],
+          ["Pink Guava", "₹43"],
+          ["Seethaphal", "₹43"],
+          ["Fig Honey", "₹43"]
+        ]
+      },
+      {
+        id: "premium-scoops",
+        title: "Premium Scoops",
+        items: [
+          ["Belgian Biscuits", "₹69"],
+          ["Rajbhog", "₹49"],
+          ["Belgian Chocolate", "₹49"],
+          ["Kesar", "₹43"],
+          ["Irish Coffee", "₹43"],
+          ["Persian Shahi Nuts", "₹45"],
+          ["Red Velvet", "₹43"],
+          ["Kulfi", "₹45"],
+          ["Kaju Malai", "₹45"],
+          ["Arabian Delight", "₹45"]
+        ]
+      },
+      {
+        id: "sundaes",
+        title: "Sundaes",
+        items: [
+          ["Hot Chocolate Fudge", "₹55"],
+          ["Hot Jamoon with Ice Cream", "₹59"],
+          ["Hot Chocolate Brownie", "₹59"],
+          ["Gulkan with Ice Cream", "₹59"],
+          ["Red Velvet Sundae", "₹69"],
+          ["Choco Lava Fudge", "₹80"],
+          ["Gud Bud", "₹159"],
+          ["Dry Fruits and Nuts Sundae", "₹165"],
+          ["Death by Chocolate (DBC)", "₹169"],
+          ["Seven Wonders", "₹165"],
+          ["Tiramisu", "₹179"]
+        ]
+      },
+      {
+        id: "specials",
+        title: "Puffin's Special",
+        items: [
+          ["Rajmoon Sundae", "₹75"],
+          ["Mango Fruit Delight", "₹69"],
+          ["Mango Cassata Carnival", "₹149"],
+          ["Biscoff Sundae", "₹179"],
+          ["Chocolate Dad", "₹179"],
+          ["Tropical Paradise", "₹179"],
+          ["Muskmelon Sundae", "₹179"],
+          ["Chikku Sundae", "₹179"]
+        ]
+      },
+      {
+        id: "milkshakes",
+        title: "Ice Cream Milkshakes",
+        items: [
+          ["Mango Ice Cream Milkshake", "₹99"],
+          ["Strawberry Ice Cream Milkshake", "₹99"],
+          ["Guava Ice Cream Milkshake", "₹99"],
+          ["Dry Fruits Milkshake", "₹99"],
+          ["Chocolate Milkshake", "₹99"],
+          ["Butterscotch Milkshake", "₹99"],
+          ["Cold Coffee", "₹99"]
+        ]
+      },
+      {
+        id: "buns-pizza",
+        title: "Specials (Buns & Ice Cream Pizza)",
+        items: [
+          ["Chocolate Bun", "₹40"],
+          ["Korean Bun", "₹80"],
+          ["Chocolate Pizza Ice Cream", "₹80"],
+          ["Vanilla Pizza Ice Cream", "₹80"],
+          ["Paan Ice Cream", "₹55"]
+        ]
+      }
+    ];
+
+    const root = document.getElementById("menuRoot");
+    MENU.forEach(cat => {
+      const sec = document.createElement("section");
+      sec.className = "category";
+      sec.dataset.cat = cat.id;
+      sec.innerHTML = `
+        <div class="cat-header">
+          <h2 class="cat-title">${cat.title}</h2>
+          <span class="cat-count">${cat.items.length} items</span>
+        </div>
+        <div class="items">
+          ${cat.items.map(([name, price]) => `
+            <div class="row" data-name="${name.toLowerCase()}">
+              <div class="name-wrap">
+                <span class="name">${name}</span>
+                ${FEATURED.has(name) ? '<span class="badge">Favorite</span>' : ""}
+              </div>
+              <span class="price">${price}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      root.appendChild(sec);
+    });
+
+    const nav = document.getElementById("tabs");
+    const tabs = document.querySelectorAll(".tab");
+    const sections = document.querySelectorAll(".category");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearSearch");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeCat = "all";
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      clearBtn.classList.toggle("visible", query.length > 0);
+
+      let totalVisibleRows = 0;
+
+      sections.forEach(sec => {
+        const catMatch = activeCat === "all" || sec.dataset.cat === activeCat;
+        const rows = sec.querySelectorAll(".row");
+        let catVisibleRows = 0;
+
+        rows.forEach(row => {
+          const textMatch = !query || row.dataset.name.includes(query);
+          const show = catMatch && textMatch;
+          row.style.display = show ? "" : "none";
+          if (show) catVisibleRows++;
+        });
+
+        sec.classList.toggle("hidden", catVisibleRows === 0);
+        totalVisibleRows += catVisibleRows;
+      });
+
+      emptyState.classList.toggle("visible", totalVisibleRows === 0);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeCat = tab.dataset.cat;
+        tabs.forEach(t => t.classList.toggle("active", t === tab));
+        applyFilters();
+
+        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+        const barTop = document.querySelector(".sticky-bar").getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY > barTop) {
+          window.scrollTo({ top: barTop, behavior: "smooth" });
+        }
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilters();
+      searchInput.focus();
+    });
+  </script>
+</body>
+</html>
