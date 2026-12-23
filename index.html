@@ -119,6 +119,28 @@
       border: 1px solid var(--line);
     }
 
+    .review-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 10px 18px;
+      min-height: 42px;
+      background: var(--puffin-green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(44, 110, 73, 0.25);
+      touch-action: manipulation;
+    }
+
+    .review-btn:active {
+      transform: scale(0.97);
+    }
+
     .nav-wrap {
       position: sticky;
       top: 0;
@@ -271,6 +293,9 @@
       <span class="pill">Sundae Toppings: ₹15</span>
       <span class="pill">Sugar-Less &amp; Takeaway Available</span>
     </div>
+    <a class="review-btn" href="https://g.page/r/CUEhsw9g6CSAEBM/review" target="_blank" rel="noopener noreferrer">
+      ★ Review Us on Google
+    </a>
   </header>
 
   <nav class="nav-wrap" id="tabs" aria-label="Menu categories">
@@ -392,8 +417,8 @@
         id: "buns-pizza",
         title: "Specials (Buns & Ice Cream Pizza)",
         items: [
-          ["Chocolate Bun", "₹45"],
-          ["Korean Bun", "₹75"],
+          ["Chocolate Bun", "₹40"],
+          ["Korean Bun", "₹80"],
           ["Chocolate Pizza Ice Cream", "₹80"],
           ["Vanilla Pizza Ice Cream", "₹80"],
           ["Paan Ice Cream", "₹55"]
@@ -432,10 +457,8 @@
           sec.classList.toggle("hidden", target !== "all" && sec.dataset.cat !== target);
         });
 
-        // Keep the tapped tab centered on mobile
         tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 
-        // Scroll cleanly back to the top of the menu list if scrolled down
         const navTop = nav.getBoundingClientRect().top + window.scrollY;
         if (window.scrollY > navTop) {
           window.scrollTo({ top: navTop, behavior: "smooth" });
