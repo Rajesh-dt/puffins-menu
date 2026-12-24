@@ -3,29 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1f5638" />
+  <meta name="theme-color" content="#2c6e49" />
   <title>Puffins - TMS | Menu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4efe4;
-      --bg-grad: radial-gradient(circle at 50% -10%, #fffaf0 0%, #f4efe4 58%, #ebe3d3 100%);
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --ink: #1a241e;
-      --muted: #5d6961;
-      --puffin-green: #1f5638;
-      --puffin-green-2: #2e764e;
-      --puffin-gold: #e2a23b;
-      --puffin-coral: #d45531;
-      --line: rgba(31, 86, 56, 0.12);
-      --shadow-sm: 0 4px 18px rgba(26, 36, 30, 0.05);
-      --shadow-md: 0 12px 32px rgba(26, 36, 30, 0.08);
+      --bg: #f6f3ea;
+      --surface: #ffffff;
+      --ink: #1f2923;
+      --muted: #5c6860;
+      --puffin-green: #2c6e49;
+      --puffin-gold: #e09f3e;
+      --puffin-coral: #d95d39;
+      --line: #e4dfd2;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -38,39 +30,32 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-grad);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
-      min-height: 100dvh;
+      line-height: 1.45;
       overflow-x: hidden;
-      padding-bottom: calc(56px + env(safe-area-inset-bottom));
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
     }
 
-    /* Header */
     header {
-      position: relative;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(226, 162, 59, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 10%, rgba(212, 85, 49, 0.12), transparent 40%),
-        linear-gradient(180deg, #fffdf9 0%, #f8f3e8 100%);
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
-      padding: 32px 18px 24px;
+      padding: 24px 16px 18px;
       text-align: center;
     }
 
     .logo-badge {
-      width: 94px;
-      height: 94px;
-      margin: 0 auto 14px;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
       border-radius: 50%;
       border: 3px solid var(--puffin-green);
-      background: linear-gradient(145deg, #f3faf5, #e3f1e8);
+      background: #eef6f1;
       display: grid;
       place-items: center;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 0 0 5px rgba(226, 162, 59, 0.22), var(--shadow-sm);
     }
 
     .logo-badge img {
@@ -88,332 +73,321 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 2px;
     }
 
     .fallback-logo .puffin-word {
-      font-family: "Fraunces", Georgia, serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-weight: 800;
-      font-size: 1.15rem;
+      font-weight: 700;
+      font-size: 1rem;
       color: var(--puffin-green);
-      letter-spacing: -0.02em;
     }
 
     .fallback-logo .beak-dot {
-      width: 26px;
-      height: 7px;
+      width: 18px;
+      height: 6px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--puffin-coral), var(--puffin-gold));
     }
 
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--puffin-coral);
-      margin-bottom: 4px;
-    }
-
     h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.8rem, 6vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--puffin-green);
-      line-height: 1.12;
+      font-size: clamp(1.45rem, 5vw, 1.75rem);
+      letter-spacing: 0.2px;
     }
 
     .tagline {
       color: var(--muted);
-      font-size: 0.98rem;
-      margin-top: 6px;
-      font-weight: 500;
+      font-size: 0.92rem;
+      margin-top: 2px;
     }
 
     .perks {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-top: 16px;
+      gap: 6px;
+      margin-top: 12px;
     }
 
     .pill {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: var(--surface-solid);
-      color: var(--ink);
+      background: #f4efe4;
       border: 1px solid var(--line);
-      box-shadow: 0 1px 4px rgba(26, 36, 30, 0.04);
     }
 
     .review-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-      padding: 11px 22px;
-      min-height: 44px;
-      background: linear-gradient(135deg, var(--puffin-green), var(--puffin-green-2));
+      gap: 6px;
+      margin-top: 14px;
+      padding: 10px 18px;
+      min-height: 42px;
+      background: var(--puffin-green);
       color: #fff;
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 600;
       border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(31, 86, 56, 0.24);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .review-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(31, 86, 56, 0.3);
+      box-shadow: 0 2px 6px rgba(44, 110, 73, 0.25);
+      touch-action: manipulation;
     }
 
     .review-btn:active {
       transform: scale(0.97);
     }
 
-    /* Sticky Nav + Search */
-    .sticky-bar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(244, 239, 228, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    /* --- Dynamic Non-Cropping Photo Banner --- */
+    .banner-section {
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
+      padding: 14px 0 16px;
+      overflow: hidden;
     }
 
-    .search-wrap {
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 10px 14px 0;
+    .banner-label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--puffin-green);
+      margin-bottom: 10px;
+    }
+
+    .marquee-viewport {
+      width: 100%;
+      overflow: hidden;
       position: relative;
     }
 
-    .search-input {
-      width: 100%;
-      height: 40px;
-      padding: 0 38px 0 16px;
-      border-radius: 999px;
+    .marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      padding: 2px 6px;
+      animation: scrollBanner 60s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-viewport:hover .marquee-track,
+    .marquee-viewport:active .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollBanner {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .slide-card {
+      position: relative;
+      width: 240px;
+      height: 190px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #f4efe4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .search-input:focus {
-      border-color: var(--puffin-green);
-      box-shadow: 0 0 0 3px rgba(31, 86, 56, 0.12);
-    }
-
-    .clear-btn {
+    .slide-card::before {
+      content: "";
       position: absolute;
-      right: 24px;
-      top: calc(50% + 5px);
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 1rem;
-      cursor: pointer;
-      display: none;
-      padding: 4px 6px;
+      inset: -12px;
+      background-image: var(--img-url);
+      background-size: cover;
+      background-position: center;
+      filter: blur(12px) brightness(0.92);
+      opacity: 0.55;
+      z-index: 0;
     }
 
-    .clear-btn.visible { display: block; }
+    .slide-card img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(transparent, rgba(31, 41, 35, 0.78));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 480px) {
+      .slide-card {
+        width: 200px;
+        height: 165px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-viewport {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .marquee-track {
+        animation: none;
+      }
+    }
 
     .nav-wrap {
-      max-width: 100%;
-      margin: 0 auto;
-      padding: 10px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 234, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      justify-content: safe center;
     }
 
-    .nav-wrap::-webkit-scrollbar { display: none; }
+    .nav-wrap::-webkit-scrollbar {
+      display: none;
+    }
 
     .tab {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      min-height: 38px;
-      padding: 7px 15px;
+      min-height: 40px;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
+      touch-action: manipulation;
       flex-shrink: 0;
-      transition: all 0.16s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .tab:hover {
-      border-color: rgba(31, 86, 56, 0.35);
+    .tab:active {
+      transform: scale(0.97);
     }
-
-    .tab:active { transform: scale(0.97); }
 
     .tab.active {
       background: var(--puffin-green);
       border-color: var(--puffin-green);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(31, 86, 56, 0.22);
     }
 
-    /* Main Menu */
     main {
-      max-width: 740px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 10px 14px 0;
+      padding: 6px 14px 0;
     }
 
     section.category {
-      margin-top: 26px;
-      scroll-margin-top: 118px;
-      animation: fadeUp 0.28s ease both;
+      margin-top: 20px;
+      scroll-margin-top: 68px;
     }
 
-    section.category.hidden { display: none; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .cat-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-      padding: 0 4px 8px;
-      border-bottom: 1.5px solid rgba(31, 86, 56, 0.18);
+    section.category.hidden {
+      display: none;
     }
 
     .cat-title {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
       color: var(--puffin-green);
-      letter-spacing: -0.01em;
-    }
-
-    .cat-count {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--line);
     }
 
     .items {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 2px rgba(31, 41, 35, 0.04);
     }
 
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 54px;
-      padding: 13px 18px;
-      border-bottom: 1px solid rgba(31, 86, 56, 0.07);
-      gap: 16px;
-      transition: background 0.14s ease;
+      min-height: 48px;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--line);
+      gap: 14px;
     }
 
-    .row:hover {
-      background: rgba(226, 162, 59, 0.06);
-    }
-
-    .row:last-child { border-bottom: none; }
-
-    .name-wrap {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+    .row:last-child {
+      border-bottom: none;
     }
 
     .name {
-      font-size: 0.99rem;
-      font-weight: 600;
-      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 500;
       word-break: break-word;
     }
 
-    .badge {
-      font-size: 0.69rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(226, 162, 59, 0.18);
-      color: #8f5b0b;
-    }
-
     .price {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.06rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--puffin-coral);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      margin-top: 24px;
-      background: var(--surface);
-      border: 1px dashed rgba(31, 86, 56, 0.25);
-      border-radius: 18px;
-      color: var(--muted);
-      display: none;
-    }
-
-    .empty-state.visible { display: block; }
-
     .note-box {
-      margin-top: 28px;
-      background: linear-gradient(135deg, #fffaf0 0%, #fdf2dc 100%);
-      border: 1px solid rgba(226, 162, 59, 0.45);
-      border-left: 4px solid var(--puffin-gold);
-      border-radius: 16px;
-      padding: 16px 18px;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      box-shadow: var(--shadow-sm);
+      margin-top: 22px;
+      background: #fff9ef;
+      border: 1px solid #ebd7b2;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
     }
 
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.84rem;
-      margin-top: 32px;
+      font-size: 0.82rem;
+      margin-top: 26px;
       padding: 0 16px;
     }
 
-    @media (min-width: 640px) {
-      header { padding: 40px 24px 30px; }
+    @media (min-width: 600px) {
+      .nav-wrap {
+        justify-content: center;
+      }
+      header {
+        padding: 32px 20px 22px;
+      }
     }
   </style>
 </head>
@@ -427,7 +401,6 @@
         <span class="beak-dot"></span>
       </div>
     </div>
-    <span class="eyebrow">Ideal Ice Creams </span>
     <h1>Puffins - TMS</h1>
     <p class="tagline">The Premium Ice Cream Parlour</p>
     <div class="perks">
@@ -440,36 +413,26 @@
     </a>
   </header>
 
-  <div class="sticky-bar">
-    <div class="search-wrap">
-      <input
-        type="search"
-        id="searchInput"
-        class="search-input"
-        placeholder="Search flavors, sundaes, shakes..."
-        aria-label="Search menu items"
-        autocomplete="off"
-      />
-      <button type="button" id="clearSearch" class="clear-btn" aria-label="Clear search">✕</button>
+  <section class="banner-section" id="bannerSection" aria-label="Sundae Highlights" style="display:none;">
+    <div class="banner-label">Our Signature Sundaes</div>
+    <div class="marquee-viewport">
+      <div class="marquee-track" id="marqueeTrack"></div>
     </div>
-    <nav class="nav-wrap" id="tabs" aria-label="Menu categories">
-      <button class="tab active" data-cat="all">All</button>
-      <button class="tab" data-cat="scoops">Scoops</button>
-      <button class="tab" data-cat="fruit-scoops">Real Fruit Scoops</button>
-      <button class="tab" data-cat="premium-scoops">Premium Scoops</button>
-      <button class="tab" data-cat="sundaes">Sundaes</button>
-      <button class="tab" data-cat="specials">Puffin's Special</button>
-      <button class="tab" data-cat="milkshakes">Milkshakes</button>
-      <button class="tab" data-cat="buns-pizza">Buns &amp; Specials</button>
-    </nav>
-  </div>
+  </section>
+
+  <nav class="nav-wrap" id="tabs" aria-label="Menu categories">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab" data-cat="scoops">Scoops</button>
+    <button class="tab" data-cat="fruit-scoops">Real Fruit Scoops</button>
+    <button class="tab" data-cat="premium-scoops">Premium Scoops</button>
+    <button class="tab" data-cat="sundaes">Sundaes</button>
+    <button class="tab" data-cat="specials">Puffin's Special</button>
+    <button class="tab" data-cat="milkshakes">Milkshakes</button>
+    <button class="tab" data-cat="buns-pizza">Buns &amp; Specials</button>
+  </nav>
 
   <main>
     <div id="menuRoot"></div>
-
-    <div id="emptyState" class="empty-state">
-      No matching treats found. Try clearing the search or switching categories.
-    </div>
 
     <div class="note-box">
       <strong>Takeaway &amp; Add-ons:</strong> Sugar-less, real fruit &amp; premium ice creams are available for takeaway. Add any single scoop in a waffle cone for ₹12; sundae toppings are ₹15.
@@ -481,20 +444,40 @@
   </footer>
 
   <script>
-    const FEATURED = new Set([
-      "Belgian Biscuits",
-      "Death by Chocolate (DBC)",
-      "Biscoff Sundae",
-      "Tiramisu",
-      "Hawaiian Fruit Punch",
-      "Passion Fruit",
-      "Pink Guava",
-      "Kaju Malai",
-      "Hot Chocolate Brownie",
-      "Chocolate Dad",
-      "Gud Bud",
-      "Korean Bun"
-    ]);
+    const BANNER_PHOTOS = [
+      { src: "Icecream%201.jpg", caption: "Puffins Special 1" },
+      { src: "Icecream%202.jpg", caption: "Puffins Special 2" },
+      { src: "Icecream%203.jpg", caption: "Puffins Special 3" },
+      { src: "Icecream%204.jpg", caption: "Puffins Special 4" },
+      { src: "Icecream%205.jpg", caption: "Puffins Special 5" },
+      { src: "Icecream%206.jpg", caption: "Puffins Special 6" },
+      { src: "Icecream%207.jpg", caption: "Puffins Special 7" },
+      { src: "Icecream%208.jpg", caption: "Puffins Special 8" },
+      { src: "Icecream%209.jpg", caption: "Puffins Special 9" },
+      { src: "Icecream%2010.jpg", caption: "Puffins Special 10" },
+      { src: "Icecream%2011.jpg", caption: "Puffins Special 11" },
+      { src: "Icecream%2012.jpg", caption: "Puffins Special 12" },
+      { src: "Icecream%2013.jpg", caption: "Puffins Special 13" },
+      { src: "Icecream%2014.jpg", caption: "Puffins Special 14" }
+    ];
+
+    const bannerSection = document.getElementById("bannerSection");
+    const marqueeTrack = document.getElementById("marqueeTrack");
+
+    if (BANNER_PHOTOS.length > 0) {
+      bannerSection.style.display = "block";
+      const makeCard = item => `
+        <div class="slide-card" style="--img-url: url('${item.src}')">
+          <img src="${item.src}" alt="${item.caption || 'Puffins Sundae'}" onerror="this.closest('.slide-card').style.display='none'" />
+          ${item.caption ? `<div class="slide-caption">${item.caption}</div>` : ""}
+        </div>
+      `;
+      const slidesHtml = BANNER_PHOTOS.map(makeCard).join("");
+      marqueeTrack.innerHTML = slidesHtml + slidesHtml;
+
+      const seconds = Math.max(24, BANNER_PHOTOS.length * 4.5);
+      marqueeTrack.style.animationDuration = `${seconds}s`;
+    }
 
     const MENU = [
       {
@@ -591,8 +574,8 @@
         id: "buns-pizza",
         title: "Specials (Buns & Ice Cream Pizza)",
         items: [
-          ["Chocolate Bun", "₹45"],
-          ["Korean Bun", "₹75"],
+          ["Chocolate Bun", "₹40"],
+          ["Korean Bun", "₹80"],
           ["Chocolate Pizza Ice Cream", "₹80"],
           ["Vanilla Pizza Ice Cream", "₹80"],
           ["Paan Ice Cream", "₹55"]
@@ -606,17 +589,11 @@
       sec.className = "category";
       sec.dataset.cat = cat.id;
       sec.innerHTML = `
-        <div class="cat-header">
-          <h2 class="cat-title">${cat.title}</h2>
-          <span class="cat-count">${cat.items.length} items</span>
-        </div>
+        <h2 class="cat-title">${cat.title}</h2>
         <div class="items">
           ${cat.items.map(([name, price]) => `
-            <div class="row" data-name="${name.toLowerCase()}">
-              <div class="name-wrap">
-                <span class="name">${name}</span>
-                ${FEATURED.has(name) ? '<span class="badge">Favorite</span>' : ""}
-              </div>
+            <div class="row">
+              <span class="name">${name}</span>
               <span class="price">${price}</span>
             </div>
           `).join("")}
@@ -628,57 +605,22 @@
     const nav = document.getElementById("tabs");
     const tabs = document.querySelectorAll(".tab");
     const sections = document.querySelectorAll(".category");
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearSearch");
-    const emptyState = document.getElementById("emptyState");
-
-    let activeCat = "all";
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      clearBtn.classList.toggle("visible", query.length > 0);
-
-      let totalVisibleRows = 0;
-
-      sections.forEach(sec => {
-        const catMatch = activeCat === "all" || sec.dataset.cat === activeCat;
-        const rows = sec.querySelectorAll(".row");
-        let catVisibleRows = 0;
-
-        rows.forEach(row => {
-          const textMatch = !query || row.dataset.name.includes(query);
-          const show = catMatch && textMatch;
-          row.style.display = show ? "" : "none";
-          if (show) catVisibleRows++;
-        });
-
-        sec.classList.toggle("hidden", catVisibleRows === 0);
-        totalVisibleRows += catVisibleRows;
-      });
-
-      emptyState.classList.toggle("visible", totalVisibleRows === 0);
-    }
 
     tabs.forEach(tab => {
       tab.addEventListener("click", () => {
-        activeCat = tab.dataset.cat;
+        const target = tab.dataset.cat;
         tabs.forEach(t => t.classList.toggle("active", t === tab));
-        applyFilters();
+        sections.forEach(sec => {
+          sec.classList.toggle("hidden", target !== "all" && sec.dataset.cat !== target);
+        });
 
         tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 
-        const barTop = document.querySelector(".sticky-bar").getBoundingClientRect().top + window.scrollY;
-        if (window.scrollY > barTop) {
-          window.scrollTo({ top: barTop, behavior: "smooth" });
+        const navTop = nav.getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY > navTop) {
+          window.scrollTo({ top: navTop, behavior: "smooth" });
         }
       });
-    });
-
-    searchInput.addEventListener("input", applyFilters);
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      applyFilters();
-      searchInput.focus();
     });
   </script>
 </body>
