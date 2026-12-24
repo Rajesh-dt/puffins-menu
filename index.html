@@ -141,7 +141,7 @@
       transform: scale(0.97);
     }
 
-    /* --- Dynamic Non-Cropping Photo Banner --- */
+    /* --- Hybrid Auto + Manual Non-Cropping Photo Banner --- */
     .banner-section {
       background: var(--surface);
       border-bottom: 1px solid var(--line);
@@ -149,39 +149,86 @@
       overflow: hidden;
     }
 
+    .banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 680px;
+      margin: 0 auto 10px;
+      padding: 0 14px;
+      gap: 10px;
+    }
+
     .banner-label {
-      text-align: center;
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--puffin-green);
-      margin-bottom: 10px;
+    }
+
+    .banner-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .banner-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f4efe4;
+      color: var(--ink);
+      font-size: 1.15rem;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      touch-action: manipulation;
+    }
+
+    .banner-btn:active {
+      transform: scale(0.94);
+      background: var(--puffin-green);
+      color: #fff;
+      border-color: var(--puffin-green);
+    }
+
+    .banner-btn.paused {
+      background: var(--puffin-green);
+      color: #fff;
+      border-color: var(--puffin-green);
+      font-size: 0.72rem;
+      width: auto;
+      padding: 0 10px;
     }
 
     .marquee-viewport {
       width: 100%;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
       position: relative;
+    }
+
+    .marquee-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .marquee-viewport.dragging {
+      cursor: grabbing;
+      user-select: none;
     }
 
     .marquee-track {
       display: flex;
       gap: 12px;
       width: max-content;
-      padding: 2px 6px;
-      animation: scrollBanner 60s linear infinite;
-      will-change: transform;
-    }
-
-    .marquee-viewport:hover .marquee-track,
-    .marquee-viewport:active .marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes scrollBanner {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      padding: 2px 12px;
     }
 
     .slide-card {
@@ -220,6 +267,7 @@
       object-fit: contain;
       display: block;
       border-radius: 6px;
+      -webkit-user-drag: none;
     }
 
     .slide-caption {
@@ -243,16 +291,6 @@
       .slide-card {
         width: 200px;
         height: 165px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-viewport {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .marquee-track {
-        animation: none;
       }
     }
 
@@ -414,8 +452,15 @@
   </header>
 
   <section class="banner-section" id="bannerSection" aria-label="Sundae Highlights" style="display:none;">
-    <div class="banner-label">Our Signature Sundaes</div>
-    <div class="marquee-viewport">
+    <div class="banner-head">
+      <div class="banner-label">Our Signature Sundaes</div>
+      <div class="banner-controls">
+        <button class="banner-btn" id="prevSlide" type="button" aria-label="Previous photo">‹</button>
+        <button class="banner-btn" id="nextSlide" type="button" aria-label="Next photo">›</button>
+        <button class="banner-btn paused" id="toggleAuto" type="button" aria-pressed="false" title="Pause or resume auto-scroll">Auto</button>
+      </div>
+    </div>
+    <div class="marquee-viewport" id="marqueeViewport">
       <div class="marquee-track" id="marqueeTrack"></div>
     </div>
   </section>
@@ -462,7 +507,11 @@
     ];
 
     const bannerSection = document.getElementById("bannerSection");
+    const viewport = document.getElementById("marqueeViewport");
     const marqueeTrack = document.getElementById("marqueeTrack");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+    const toggleAutoBtn = document.getElementById("toggleAuto");
 
     if (BANNER_PHOTOS.length > 0) {
       bannerSection.style.display = "block";
@@ -475,8 +524,96 @@
       const slidesHtml = BANNER_PHOTOS.map(makeCard).join("");
       marqueeTrack.innerHTML = slidesHtml + slidesHtml;
 
-      const seconds = Math.max(24, BANNER_PHOTOS.length * 4.5);
-      marqueeTrack.style.animationDuration = `${seconds}s`;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let autoEnabled = !prefersReduced;
+      let userPausedUntil = 0;
+      let isHovering = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let lastTime = performance.now();
+
+      function syncAutoButton() {
+        toggleAutoBtn.textContent = autoEnabled ? "Auto" : "Paused";
+        toggleAutoBtn.classList.toggle("paused", autoEnabled);
+        toggleAutoBtn.setAttribute("aria-pressed", String(!autoEnabled));
+      }
+
+      function pauseTemporarily(ms = 4500) {
+        userPausedUntil = performance.now() + ms;
+      }
+
+      function stepBy(direction) {
+        const card = viewport.querySelector(".slide-card");
+        const step = card ? card.getBoundingClientRect().width + 12 : 252;
+        pauseTemporarily(6000);
+        viewport.scrollBy({ left: direction * step, behavior: "smooth" });
+      }
+
+      prevBtn.addEventListener("click", () => stepBy(-1));
+      nextBtn.addEventListener("click", () => stepBy(1));
+
+      toggleAutoBtn.addEventListener("click", () => {
+        autoEnabled = !autoEnabled;
+        if (autoEnabled) userPausedUntil = 0;
+        syncAutoButton();
+      });
+
+      viewport.addEventListener("pointerenter", () => { isHovering = true; });
+      viewport.addEventListener("pointerleave", () => { isHovering = false; isDragging = false; viewport.classList.remove("dragging"); });
+
+      viewport.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartScroll = viewport.scrollLeft;
+        pauseTemporarily(6000);
+        if (e.pointerType === "mouse") viewport.classList.add("dragging");
+      });
+
+      viewport.addEventListener("pointermove", e => {
+        if (!isDragging || e.pointerType !== "mouse") return;
+        const dx = e.clientX - dragStartX;
+        viewport.scrollLeft = dragStartScroll - dx;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove("dragging");
+        pauseTemporarily(5000);
+      });
+
+      viewport.addEventListener("touchstart", () => pauseTemporarily(6000), { passive: true });
+      viewport.addEventListener("wheel", () => pauseTemporarily(5000), { passive: true });
+
+      function wrapLoop() {
+        const halfWidth = marqueeTrack.scrollWidth / 2;
+        if (halfWidth <= 0) return;
+        if (viewport.scrollLeft >= halfWidth) {
+          viewport.scrollLeft -= halfWidth;
+        } else if (viewport.scrollLeft <= 0) {
+          viewport.scrollLeft += halfWidth;
+        }
+      }
+
+      viewport.addEventListener("scroll", wrapLoop, { passive: true });
+
+      syncAutoButton();
+
+      function tick(now) {
+        const dt = Math.min(100, now - lastTime);
+        lastTime = now;
+
+        if (autoEnabled && !isHovering && !isDragging && now >= userPausedUntil) {
+          const speedPxPerSec = 28;
+          viewport.scrollLeft += (speedPxPerSec * dt) / 1000;
+          wrapLoop();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
     }
 
     const MENU = [
