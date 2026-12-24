@@ -270,23 +270,6 @@
       -webkit-user-drag: none;
     }
 
-    .slide-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 2;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #fff;
-      text-align: center;
-      background: linear-gradient(transparent, rgba(31, 41, 35, 0.78));
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     @media (max-width: 480px) {
       .slide-card {
         width: 200px;
@@ -490,20 +473,20 @@
 
   <script>
     const BANNER_PHOTOS = [
-      { src: "Icecream%201.jpg", caption: "Puffins Special 1" },
-      { src: "Icecream%202.jpg", caption: "Puffins Special 2" },
-      { src: "Icecream%203.jpg", caption: "Puffins Special 3" },
-      { src: "Icecream%204.jpg", caption: "Puffins Special 4" },
-      { src: "Icecream%205.jpg", caption: "Puffins Special 5" },
-      { src: "Icecream%206.jpg", caption: "Puffins Special 6" },
-      { src: "Icecream%207.jpg", caption: "Puffins Special 7" },
-      { src: "Icecream%208.jpg", caption: "Puffins Special 8" },
-      { src: "Icecream%209.jpg", caption: "Puffins Special 9" },
-      { src: "Icecream%2010.jpg", caption: "Puffins Special 10" },
-      { src: "Icecream%2011.jpg", caption: "Puffins Special 11" },
-      { src: "Icecream%2012.jpg", caption: "Puffins Special 12" },
-      { src: "Icecream%2013.jpg", caption: "Puffins Special 13" },
-      { src: "Icecream%2014.jpg", caption: "Puffins Special 14" }
+      "Icecream%201.jpg",
+      "Icecream%202.jpg",
+      "Icecream%203.jpg",
+      "Icecream%204.jpg",
+      "Icecream%205.jpg",
+      "Icecream%206.jpg",
+      "Icecream%207.jpg",
+      "Icecream%208.jpg",
+      "Icecream%209.jpg",
+      "Icecream%2010.jpg",
+      "Icecream%2011.jpg",
+      "Icecream%2012.jpg",
+      "Icecream%2013.jpg",
+      "Icecream%2014.jpg"
     ];
 
     const bannerSection = document.getElementById("bannerSection");
@@ -515,13 +498,12 @@
 
     if (BANNER_PHOTOS.length > 0) {
       bannerSection.style.display = "block";
-      const makeCard = item => `
-        <div class="slide-card" style="--img-url: url('${item.src}')">
-          <img src="${item.src}" alt="${item.caption || 'Puffins Sundae'}" onerror="this.closest('.slide-card').style.display='none'" />
-          ${item.caption ? `<div class="slide-caption">${item.caption}</div>` : ""}
+      const makeCard = (src, idx) => `
+        <div class="slide-card" style="--img-url: url('${src}')">
+          <img src="${src}" alt="Puffins sundae ${idx + 1}" onerror="this.closest('.slide-card').style.display='none'" />
         </div>
       `;
-      const slidesHtml = BANNER_PHOTOS.map(makeCard).join("");
+      const slidesHtml = BANNER_PHOTOS.map((src, idx) => makeCard(src, idx)).join("");
       marqueeTrack.innerHTML = slidesHtml + slidesHtml;
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
